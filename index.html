@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -10,12 +9,13 @@
 
 <style>
 :root {
-  --bg:#090d18;
-  --panel:#111a2b;
-  --text:#f6f8ff;
-  --muted:#aab6cc;
-  --purple:#9b7bff;
-  --cyan:#43e0cf;
+    --bg:#090d18;
+    --panel:#111a2b;
+    --text:#f6f8ff;
+    --muted:#aab6cc;
+    --purple:#9b7bff;
+    --cyan:#43e0cf;
+    --cap:0px;
 }
 
 * { box-sizing:border-box; }
@@ -23,337 +23,488 @@
 html { scroll-behavior:smooth; }
 
 body {
-  margin:0;
-  background:radial-gradient(ellipse at 75% 5%,#282052,transparent 40%),var(--bg);
-  color:var(--text);
-  font:16px/1.6 system-ui,sans-serif;
-  overflow-x:hidden;
+    margin:0;
+    background:radial-gradient(ellipse at 75% 5%,#282052,transparent 40%),var(--bg);
+    color:var(--text);
+    font:16px/1.6 system-ui,sans-serif;
+    overflow-x:hidden;
 }
 
-a { color:inherit; text-decoration:none; }
+a {
+    color:inherit;
+    text-decoration:none;
+}
 
 .wrap {
-  width:min(1050px,92%);
-  margin:auto;
+    width:min(1050px,92%);
+    margin:auto;
 }
 
 /* АНИМИРОВАННЫЙ ФОН */
 
 body::before {
-  content:"";
-  position:fixed;
-  inset:-30%;
-  z-index:0;
-  pointer-events:none;
-  background:
-    radial-gradient(ellipse at 20% 30%,#7046d955,transparent 35%),
-    radial-gradient(ellipse at 75% 25%,#20d9c455,transparent 32%),
-    radial-gradient(ellipse at 50% 80%,#5932a944,transparent 38%);
-  filter:blur(55px);
-  animation:pulseBackground 16s ease-in-out infinite alternate;
+    content:"";
+    position:fixed;
+    inset:-30%;
+    z-index:0;
+    pointer-events:none;
+    background:
+        radial-gradient(ellipse at 20% 30%,#7046d955,transparent 35%),
+        radial-gradient(ellipse at 75% 25%,#20d9c455,transparent 32%),
+        radial-gradient(ellipse at 50% 80%,#5932a944,transparent 38%);
+    filter:blur(55px);
+    animation:pulseBackground 16s ease-in-out infinite alternate;
 }
 
 body > * {
-  position:relative;
-  z-index:1;
+    position:relative;
+    z-index:1;
 }
 
 @keyframes pulseBackground {
-  0% { transform:translate(-3%,-2%) scale(1); }
-  50% { transform:translate(3%,2%) scale(1.08); }
-  100% { transform:translate(-2%,4%) scale(1.02); }
+    0% { transform:translate(-3%,-2%) scale(1); }
+    50% { transform:translate(3%,2%) scale(1.08); }
+    100% { transform:translate(-2%,4%) scale(1.02); }
 }
 
 /* ШАПКА */
 
 header {
-  padding:22px 0;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:20px;
-  flex-wrap:wrap;
+    padding:42px 0 22px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:20px;
+    flex-wrap:wrap;
 }
 
 .brand {
-  font-size:23px;
-  font-weight:900;
+    font-size:23px;
+    font-weight:900;
 }
 
-.brand span { color:var(--cyan); }
+.brand span {
+    color:var(--cyan);
+}
 
 nav {
-  display:flex;
-  gap:17px;
-  flex-wrap:wrap;
-  color:var(--muted);
+    display:flex;
+    gap:17px;
+    flex-wrap:wrap;
+    color:var(--muted);
 }
 
-nav a { transition:color .2s; }
-nav a:hover { color:var(--cyan); }
+nav a {
+    transition:color .2s;
+}
+
+nav a:hover {
+    color:var(--cyan);
+}
 
 /* ОСНОВНЫЕ БЛОКИ */
 
 section {
-  padding:55px 0;
-  scroll-margin-top:20px;
+    padding:55px 0;
+    scroll-margin-top:35px;
 }
 
 .hero {
-  padding:85px 0;
-  max-width:760px;
+    padding:85px 0;
+    max-width:760px;
 }
 
 .eyebrow {
-  color:var(--cyan);
-  font-weight:bold;
-  letter-spacing:2px;
-  text-transform:uppercase;
+    color:var(--cyan);
+    font-weight:bold;
+    letter-spacing:2px;
+    text-transform:uppercase;
 }
 
 h1 {
-  font-size:clamp(42px,8vw,76px);
-  line-height:1.05;
-  margin:18px 0;
+    font-size:clamp(42px,8vw,76px);
+    line-height:1.05;
+    margin:18px 0;
 }
 
 h1 em {
-  font-style:normal;
-  background:linear-gradient(90deg,var(--purple),var(--cyan));
-  background-clip:text;
-  color:transparent;
+    font-style:normal;
+    background:linear-gradient(90deg,var(--purple),var(--cyan));
+    background-clip:text;
+    color:transparent;
 }
 
 h2 {
-  font-size:clamp(27px,5vw,40px);
-  margin:0 0 15px;
+    font-size:clamp(27px,5vw,40px);
+    margin:0 0 15px;
 }
 
 h3 { margin:8px 0; }
 
 .lead,.sub,.card p,.hint {
-  color:var(--muted);
+    color:var(--muted);
 }
 
 .lead {
-  font-size:19px;
-  max-width:700px;
+    font-size:19px;
+    max-width:700px;
 }
 
 /* КНОПКИ */
 
 .actions {
-  display:flex;
-  gap:12px;
-  flex-wrap:wrap;
-  margin-top:25px;
+    display:flex;
+    gap:12px;
+    flex-wrap:wrap;
+    margin-top:25px;
 }
 
 .btn {
-  display:inline-block;
-  border:0;
-  border-radius:12px;
-  padding:13px 20px;
-  font-weight:800;
-  cursor:pointer;
-  background:linear-gradient(100deg,#8664f5,#27bfb7);
-  color:#07111a;
-  font-size:15px;
-  transition:transform .25s,box-shadow .25s;
+    display:inline-block;
+    position:relative;
+    border:0;
+    border-radius:12px;
+    padding:13px 20px;
+    font-weight:800;
+    cursor:pointer;
+    background:linear-gradient(100deg,#8664f5,#27bfb7);
+    color:#07111a;
+    font-size:15px;
+    transition:transform .25s,box-shadow .25s;
 }
 
 .btn:hover {
-  transform:translateY(-3px);
-  box-shadow:0 8px 25px #43e0cf35;
+    transform:translateY(-3px);
+    box-shadow:0 8px 25px #43e0cf35;
 }
 
 .btn.alt {
-  background:#172238;
-  border:1px solid #35435e;
-  color:white;
+    background:#172238;
+    border:1px solid #35435e;
+    color:white;
+}
+
+/* КРАСИВЫЙ СНЕГ НА КНОПКАХ */
+
+.btn::after,
+.quick button::after {
+    content:"";
+    position:absolute;
+    left:2%;
+    right:2%;
+    top:0;
+    height:var(--cap);
+    transform:translateY(-65%);
+    pointer-events:none;
+    background:linear-gradient(
+        180deg,
+        #ffffff 5%,
+        #f7fcff 40%,
+        #c6e2f5 85%,
+        #a7c7df
+    );
+    clip-path:polygon(
+        0 66%,4% 29%,10% 12%,17% 23%,
+        25% 0,34% 15%,42% 5%,51% 23%,
+        60% 4%,70% 18%,79% 0,90% 20%,
+        97% 35%,100% 75%,96% 90%,
+        88% 82%,80% 100%,69% 80%,
+        58% 94%,48% 78%,38% 100%,
+        28% 83%,18% 95%,8% 79%
+    );
+    filter:drop-shadow(0 2px 2px #071a3355);
 }
 
 /* КАРТОЧКИ */
 
 .grid {
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:17px;
-  margin-top:25px;
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:17px;
+    margin-top:25px;
 }
 
 .card,.band,.chat {
-  background:linear-gradient(145deg,#141f33,#0e1626);
-  border:1px solid #293852;
-  border-radius:18px;
-  padding:23px;
+    background:linear-gradient(145deg,#141f33,#0e1626);
+    border:1px solid #293852;
+    border-radius:18px;
+    padding:23px;
 }
 
 .card {
-  transition:transform .3s,border-color .3s,box-shadow .3s;
+    transition:transform .3s,border-color .3s,box-shadow .3s;
 }
 
 .card:hover {
-  transform:translateY(-6px);
-  border-color:#43e0cf88;
-  box-shadow:0 12px 35px #43e0cf18;
+    transform:translateY(-6px);
+    border-color:#43e0cf88;
+    box-shadow:0 12px 35px #43e0cf18;
 }
 
-.card p { margin-bottom:0; }
+.card p {
+    margin-bottom:0;
+}
 
 .band {
-  background:linear-gradient(110deg,#181735,#102a32);
+    background:linear-gradient(110deg,#181735,#102a32);
 }
 
 /* ФОРМА */
 
 form {
-  display:grid;
-  gap:13px;
-  max-width:650px;
-  margin-top:22px;
+    display:grid;
+    gap:13px;
+    max-width:650px;
+    margin-top:22px;
 }
 
 label {
-  display:grid;
-  gap:6px;
-  color:var(--muted);
+    display:grid;
+    gap:6px;
+    color:var(--muted);
 }
 
 input,textarea {
-  width:100%;
-  padding:13px;
-  border-radius:10px;
-  border:1px solid #35435e;
-  background:#0d1524;
-  color:white;
-  font:inherit;
+    width:100%;
+    padding:13px;
+    border-radius:10px;
+    border:1px solid #35435e;
+    background:#0d1524;
+    color:white;
+    font:inherit;
 }
 
 input:focus,textarea:focus {
-  outline:1px solid var(--cyan);
-  border-color:var(--cyan);
+    outline:1px solid var(--cyan);
+    border-color:var(--cyan);
 }
 
 textarea {
-  min-height:90px;
-  resize:vertical;
+    min-height:90px;
+    resize:vertical;
 }
 
-/* ЧАТ ПУЛЬС AI */
+/* ПУЛЬС AI */
 
 .chat {
-  max-width:750px;
-  margin-top:20px;
+    max-width:750px;
+    margin-top:20px;
 }
 
 .messages {
-  display:grid;
-  gap:12px;
-  max-height:380px;
-  overflow:auto;
-  margin-bottom:15px;
+    display:grid;
+    gap:12px;
+    max-height:380px;
+    overflow:auto;
+    margin-bottom:15px;
 }
 
 .msg {
-  padding:12px 15px;
-  border-radius:13px;
-  white-space:pre-wrap;
-  max-width:92%;
+    padding:12px 15px;
+    border-radius:13px;
+    white-space:pre-wrap;
+    max-width:92%;
 }
 
 .bot {
-  background:#1b2940;
-  justify-self:start;
+    background:#1b2940;
+    justify-self:start;
 }
 
 .user {
-  background:#30305c;
-  justify-self:end;
+    background:#30305c;
+    justify-self:end;
 }
 
 .chatbar {
-  display:flex;
-  gap:9px;
+    display:flex;
+    gap:9px;
 }
 
 .chatbar input {
-  flex:1;
-  min-width:0;
+    flex:1;
+    min-width:0;
 }
 
 .quick {
-  display:flex;
-  gap:8px;
-  flex-wrap:wrap;
-  margin:12px 0;
+    display:flex;
+    gap:8px;
+    flex-wrap:wrap;
+    margin:12px 0;
 }
 
 .quick button {
-  background:#172238;
-  color:white;
-  border:1px solid #35435e;
-  padding:8px 12px;
-  border-radius:20px;
-  cursor:pointer;
-  transition:background .2s;
+    position:relative;
+    background:#172238;
+    color:white;
+    border:1px solid #35435e;
+    padding:8px 12px;
+    border-radius:20px;
+    cursor:pointer;
+    transition:background .2s;
 }
 
 .quick button:hover {
-  background:#30305c;
+    background:#30305c;
 }
 
 /* ПОДВАЛ */
 
 footer {
-  border-top:1px solid #263249;
-  padding:30px 0;
-  color:#657087;
-  display:flex;
-  justify-content:space-between;
-  gap:12px;
-  flex-wrap:wrap;
+    border-top:1px solid #263249;
+    padding:30px 0 130px;
+    color:#657087;
+    display:flex;
+    justify-content:space-between;
+    gap:12px;
+    flex-wrap:wrap;
+}
+
+/* НОВОГОДНЯЯ ГИРЛЯНДА */
+
+#festive-lights {
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:34px;
+    z-index:9988;
+    pointer-events:none;
+    overflow:hidden;
+}
+
+#festive-lights svg {
+    width:100%;
+    height:34px;
+    display:block;
+    overflow:visible;
+}
+
+#festive-lights .bulb {
+    animation:festive-glow 2.8s ease-in-out infinite alternate;
+    transform-box:fill-box;
+    transform-origin:center;
+}
+
+@keyframes festive-glow {
+    0%,15% {
+        opacity:.48;
+        filter:drop-shadow(0 0 2px currentColor);
+    }
+    100% {
+        opacity:1;
+        filter:drop-shadow(0 0 7px currentColor);
+    }
+}
+
+/* ЗИМНЯЯ ИГРА */
+
+#winter {
+    position:fixed;
+    inset:0;
+    width:100%;
+    height:100%;
+    pointer-events:none;
+    z-index:9990;
+}
+
+#snow-touch {
+    position:fixed;
+    bottom:0;
+    left:0;
+    width:100%;
+    height:18px;
+    z-index:9991;
+    touch-action:none;
+    cursor:grab;
+}
+
+#snow-hint {
+    position:fixed;
+    bottom:105px;
+    left:12px;
+    z-index:9992;
+    pointer-events:none;
+    color:#d9efff;
+    font:12px system-ui;
+    background:#10172bdd;
+    padding:7px 10px;
+    border-radius:10px;
+}
+
+.snow-grab {
+    position:fixed;
+    z-index:9991;
+    border-radius:50%;
+    touch-action:none;
+    cursor:grab;
+    background:transparent;
+}
+
+.snow-grab:active,
+#snow-touch:active {
+    cursor:grabbing;
 }
 
 /* МОБИЛЬНАЯ ВЕРСИЯ */
 
 @media(max-width:700px) {
-  header {
-    align-items:flex-start;
-    flex-direction:column;
-  }
+    header {
+        align-items:flex-start;
+        flex-direction:column;
+    }
 
-  .grid { grid-template-columns:1fr; }
+    .grid {
+        grid-template-columns:1fr;
+    }
 
-  .hero { padding:55px 0; }
+    .hero {
+        padding:55px 0;
+    }
 
-  .chatbar { flex-direction:column; }
+    .chatbar {
+        flex-direction:column;
+    }
 
-  section { padding:40px 0; }
+    section {
+        padding:40px 0;
+    }
+
+    #snow-hint {
+        font-size:10px;
+        left:8px;
+    }
 }
 
-/* ЕСЛИ ПОЛЬЗОВАТЕЛЬ ОТКЛЮЧИЛ АНИМАЦИИ */
-
 @media(prefers-reduced-motion:reduce) {
-  body::before { animation:none; }
-  *,*::before,*::after {
-    scroll-behavior:auto !important;
-    transition:none !important;
-  }
+    body::before,
+    #festive-lights .bulb {
+        animation:none;
+    }
+
+    *,*::before,*::after {
+        scroll-behavior:auto !important;
+        transition:none !important;
+    }
 }
 </style>
 </head>
 
 <body>
 
+<div id="festive-lights" aria-hidden="true"></div>
+
 <header class="wrap">
-<a class="brand" href="#home">ПУЛЬС<span>VPN</span></a>
-<nav>
-<a href="#about">О сервисе</a>
-<a href="#facts">Факты о VPN</a>
-<a href="#partners">Сотрудничество</a>
-<a href="#ai">Пульс AI</a>
-</nav>
+    <a class="brand" href="#home">
+        ПУЛЬС<span>VPN</span>
+    </a>
+
+    <nav>
+        <a href="#about">О сервисе</a>
+        <a href="#facts">Факты о VPN</a>
+        <a href="#partners">Сотрудничество</a>
+        <a href="#ai">Пульс AI</a>
+    </nav>
 </header>
 
 <main class="wrap">
@@ -361,597 +512,1382 @@ footer {
 <!-- ГЛАВНАЯ -->
 
 <section class="hero" id="home">
-<div class="eyebrow">Пульс VPN</div>
-<h1>Твой интернет.<br><em>Твои правила.</em></h1>
-<p class="lead">
-Свобода в сети, удобство и знакомство с возможностями VPN.
-Узнай больше о проекте Пульс VPN!
-</p>
 
-<div class="actions">
-<a class="btn" href="https://t.me/PULSeVPbot" target="_blank" rel="noopener">
-Открыть Telegram-бота ↗
-</a>
-<a class="btn alt" href="#ai">Спросить Пульс AI</a>
-</div>
+    <div class="eyebrow">Пульс VPN</div>
+
+    <h1>
+        Твой интернет.<br>
+        <em>Твои правила.</em>
+    </h1>
+
+    <p class="lead">
+        Свобода в сети, удобство и знакомство
+        с возможностями VPN.
+        Узнай больше о проекте Пульс VPN!
+    </p>
+
+    <div class="actions">
+        <a class="btn"
+           href="https://t.me/PULSeVPbot"
+           target="_blank"
+           rel="noopener">
+            Открыть Telegram-бота ↗
+        </a>
+
+        <a class="btn alt" href="#ai">
+            Спросить Пульс AI
+        </a>
+    </div>
+
 </section>
 
 <!-- О ПРОЕКТЕ -->
 
 <section id="about">
-<h2>О Пульс VPN</h2>
-<p class="sub">
-Пульс VPN — проект, с которым можно познакомиться через официальный Telegram-бот.
-Актуальные условия и инструкции доступны в боте.
-</p>
 
-<div class="actions">
-<a class="btn" href="https://t.me/PULSeVPbot" target="_blank" rel="noopener">
-Перейти в бот ↗
-</a>
-</div>
+    <h2>О Пульс VPN</h2>
+
+    <p class="sub">
+        Пульс VPN — проект, с которым можно
+        познакомиться через официальный Telegram-бот.
+        Актуальные условия и инструкции доступны в боте.
+    </p>
+
+    <div class="actions">
+        <a class="btn"
+           href="https://t.me/PULSeVPbot"
+           target="_blank"
+           rel="noopener">
+            Перейти в бот ↗
+        </a>
+    </div>
+
 </section>
 
 <!-- ФАКТЫ -->
 
 <section id="facts">
-<h2>Интересные факты о VPN</h2>
-<p class="sub">Немного полезной информации о технологии VPN.</p>
 
-<div class="grid">
+    <h2>Интересные факты о VPN</h2>
 
-<article class="card">
-<div>🔐</div>
-<h3>Шифрование</h3>
-<p>VPN может создавать зашифрованное соединение между устройством и VPN-сервером.</p>
-</article>
+    <p class="sub">
+        Немного полезной информации о технологии VPN.
+    </p>
 
-<article class="card">
-<div>🌍</div>
-<h3>IP-адрес</h3>
-<p>При использовании VPN сайты обычно видят IP-адрес VPN-сервера.</p>
-</article>
+    <div class="grid">
 
-<article class="card">
-<div>🛡️</div>
-<h3>Приватность</h3>
-<p>VPN помогает повысить приватность, но не делает пользователя полностью анонимным.</p>
-</article>
+        <article class="card">
+            <div>🔐</div>
+            <h3>Шифрование</h3>
+            <p>
+                VPN может создавать зашифрованное
+                соединение между устройством
+                и VPN-сервером.
+            </p>
+        </article>
 
-</div>
+        <article class="card">
+            <div>🌍</div>
+            <h3>IP-адрес</h3>
+            <p>
+                При использовании VPN сайты обычно
+                видят IP-адрес VPN-сервера.
+            </p>
+        </article>
+
+        <article class="card">
+            <div>🛡️</div>
+            <h3>Приватность</h3>
+            <p>
+                VPN помогает повысить приватность,
+                но не делает пользователя
+                полностью анонимным.
+            </p>
+        </article>
+
+    </div>
+
 </section>
 
 <!-- СОТРУДНИЧЕСТВО -->
 
 <section id="partners">
 
-<div class="band">
-<div class="eyebrow">Партнёрам</div>
-<h2>Давайте сотрудничать!</h2>
+    <div class="band">
 
-<p class="lead">
-Принимаем заявки на сотрудничество от авторов Telegram-каналов,
-TikTok и YouTube!
-</p>
+        <div class="eyebrow">Партнёрам</div>
 
-<h2 style="color:#43e0cf">40 ₽ за 1 000 просмотров</h2>
+        <h2>Давайте сотрудничать!</h2>
 
-<p class="sub">
-Ведёшь блог или канал? Заполняй заявку и присоединяйся к Пульс VPN!
-</p>
-</div>
+        <p class="lead">
+            Принимаем заявки на сотрудничество
+            от авторов Telegram-каналов,
+            TikTok и YouTube!
+        </p>
 
-<form id="partnerForm">
+        <h2 style="color:#43e0cf">
+            40 ₽ за 1 000 просмотров
+        </h2>
 
-<label>
-Имя или название канала
-<input name="name" required placeholder="Как к тебе обращаться?">
-</label>
+        <p class="sub">
+            Ведёшь блог или канал?
+            Заполняй заявку и присоединяйся к Пульс VPN!
+        </p>
 
-<label>
-Ссылка на канал или аккаунт (Telegram / TikTok / YouTube)
-<input name="channel" type="url" required placeholder="Ссылка на твою площадку">
-</label>
+    </div>
 
-<label>
-Количество просмотров
-<input name="views" type="number" min="0" required placeholder="Например, 5000">
-</label>
+    <form id="partnerForm">
 
-<label>
-Твой Telegram
-<input name="contact" required placeholder="@username">
-</label>
+        <label>
+            Имя или название канала
+            <input name="name"
+                   required
+                   placeholder="Как к тебе обращаться?">
+        </label>
 
-<label>
-Дополнительная информация
-<textarea name="extra" placeholder="Расскажи о своей площадке"></textarea>
-</label>
+        <label>
+            Ссылка на канал или аккаунт
+            (Telegram / TikTok / YouTube)
+            <input name="channel"
+                   type="url"
+                   required
+                   placeholder="Ссылка на твою площадку">
+        </label>
 
-<button class="btn" type="submit">Отправить заявку ↗</button>
+        <label>
+            Количество просмотров
+            <input name="views"
+                   type="number"
+                   min="0"
+                   required
+                   placeholder="Например, 5000">
+        </label>
 
-<p class="hint">
-Telegram откроется с готовым текстом.
-Не забудь самостоятельно нажать «Отправить».
-</p>
+        <label>
+            Твой Telegram
+            <input name="contact"
+                   required
+                   placeholder="@username">
+        </label>
 
-</form>
+        <label>
+            Дополнительная информация
+            <textarea name="extra"
+                placeholder="Расскажи о своей площадке"></textarea>
+        </label>
+
+        <button class="btn" type="submit">
+            Отправить заявку ↗
+        </button>
+
+        <p class="hint">
+            Telegram откроется с готовым текстом.
+            Не забудь самостоятельно нажать «Отправить».
+        </p>
+
+    </form>
+
 </section>
 
 <!-- ПУЛЬС AI -->
 
 <section id="ai">
 
-<div class="eyebrow">Твой помощник</div>
-<h2>Пульс <em>AI</em> 🤖</h2>
+    <div class="eyebrow">Твой помощник</div>
 
-<p class="sub">
-Задай вопрос о VPN. Если я не смогу помочь, направлю тебя к специалисту.
-</p>
+    <h2>Пульс <em>AI</em> 🤖</h2>
 
-<div class="chat">
+    <p class="sub">
+        Задай вопрос о VPN.
+        Если я не смогу помочь,
+        направлю тебя к специалисту.
+    </p>
 
-<div class="messages" id="messages">
-<div class="msg bot">
-Привет! 👋 Я Пульс AI — помощник Пульс VPN.
+    <div class="chat">
+
+        <div class="messages" id="messages">
+
+            <div class="msg bot">Привет! 👋 Я Пульс AI — помощник Пульс VPN.
 Могу рассказать о VPN и помочь с частыми вопросами.
-Что тебя интересует?
-</div>
-</div>
 
-<div class="quick">
-<button type="button" data-q="Что такое VPN?">Что такое VPN?</button>
-<button type="button" data-q="Не работает подключение">Не работает VPN</button>
-<button type="button" data-q="Как начать пользоваться?">Как начать?</button>
-<button type="button" data-q="Хочу специалиста">Нужен специалист</button>
-</div>
+Что тебя интересует?</div>
 
-<form class="chatbar" id="chatForm">
-<input id="question" required placeholder="Напиши свой вопрос...">
-<button class="btn" type="submit">Отправить</button>
-</form>
+        </div>
 
-</div>
+        <div class="quick">
 
-<p class="hint">
-Если вопрос сложный, обратись к специалисту:
-</p>
+            <button type="button" data-q="Что такое VPN?">
+                Что такое VPN?
+            </button>
 
-<a class="btn alt" href="https://t.me/Mars17k2" target="_blank" rel="noopener">
-@Mars17k2 ↗
-</a>
+            <button type="button" data-q="Не работает подключение">
+                Не работает VPN
+            </button>
+
+            <button type="button" data-q="Как начать пользоваться?">
+                Как начать?
+            </button>
+
+            <button type="button" data-q="Хочу специалиста">
+                Нужен специалист
+            </button>
+
+        </div>
+
+        <form class="chatbar" id="chatForm">
+
+            <input id="question"
+                   required
+                   placeholder="Напиши свой вопрос...">
+
+            <button class="btn" type="submit">
+                Отправить
+            </button>
+
+        </form>
+
+    </div>
+
+    <p class="hint">
+        Если вопрос сложный, обратись к специалисту:
+    </p>
+
+    <a class="btn alt"
+       href="https://t.me/Mars17k2"
+       target="_blank"
+       rel="noopener">
+        @Mars17k2 ↗
+    </a>
 
 </section>
 
 </main>
 
 <footer class="wrap">
-<span>© <span id="year"></span> ПУЛЬС VPN</span>
-<a href="https://t.me/PULSeVPbot" target="_blank" rel="noopener">
-@PULSeVPbot
-</a>
+
+    <span>
+        © <span id="year"></span> ПУЛЬС VPN
+    </span>
+
+    <a href="https://t.me/PULSeVPbot"
+       target="_blank"
+       rel="noopener">
+        @PULSeVPbot
+    </a>
+
 </footer>
 
+<canvas id="winter"></canvas>
+
+<div id="snow-touch"></div>
+
+<div id="snow-hint">
+    ❄️ Зажми снег и веди • Собери 3 шара
+</div>
+
 <script>
+
+/* ГОД */
+
 document.getElementById("year").textContent =
-new Date().getFullYear();
+    new Date().getFullYear();
 
 /* ФОРМА СОТРУДНИЧЕСТВА */
 
-document.getElementById("partnerForm").addEventListener("submit",function(e){
- e.preventDefault();
+document.getElementById("partnerForm")
+.addEventListener("submit",function(e){
 
- const d=new FormData(this);
+    e.preventDefault();
 
- const message =
- "Заявка на сотрудничество — Пульс VPN\n"+
- "Имя: "+d.get("name")+"\n"+
- "Канал: "+d.get("channel")+"\n"+
- "Просмотры: "+d.get("views")+"\n"+
- "Telegram: "+d.get("contact")+"\n"+
- "Дополнительно: "+(d.get("extra")||"—")+"\n"+
- "Ставка: 40 ₽ за 1 000 просмотров";
+    const d = new FormData(this);
 
- window.open(
-  "https://t.me/Venom2255?text="+encodeURIComponent(message),
-  "_blank"
- );
+    const message =
+        "Заявка на сотрудничество — Пульс VPN\n"+
+        "Имя: "+d.get("name")+"\n"+
+        "Канал: "+d.get("channel")+"\n"+
+        "Просмотры: "+d.get("views")+"\n"+
+        "Telegram: "+d.get("contact")+"\n"+
+        "Дополнительно: "+(d.get("extra")||"—")+"\n"+
+        "Ставка: 40 ₽ за 1 000 просмотров";
+
+    window.open(
+        "https://t.me/Venom2255?text="+
+        encodeURIComponent(message),
+        "_blank",
+        "noopener"
+    );
+
 });
 
-/* ОТВЕТЫ ПУЛЬС AI */
+/* ПУЛЬС AI */
 
-const messages=document.getElementById("messages");
-const question=document.getElementById("question");
+const messages = document.getElementById("messages");
+const question = document.getElementById("question");
 
 function addMessage(text,type){
- const div=document.createElement("div");
- div.className="msg "+type;
- div.textContent=text;
- messages.appendChild(div);
- messages.scrollTop=messages.scrollHeight;
+
+    const div = document.createElement("div");
+
+    div.className = "msg "+type;
+    div.textContent = text;
+
+    messages.appendChild(div);
+
+    messages.scrollTop = messages.scrollHeight;
+
 }
 
 function getAnswer(q){
 
- const s=q.toLowerCase();
+    const s = q.toLowerCase();
 
- if(/специалист|оператор|человек|поддержк/.test(s)){
-  return "Конечно! Напиши специалисту Пульс VPN: @Mars17k2\nhttps://t.me/Mars17k2";
- }
+    if(/специалист|оператор|человек|поддержк/.test(s)){
+        return "Конечно! Напиши специалисту Пульс VPN: @Mars17k2\nhttps://t.me/Mars17k2";
+    }
 
- if(/что такое vpn|vpn это|зачем.*vpn/.test(s)){
-  return "VPN — это технология, которая создаёт защищённое соединение между устройством и VPN-сервером. Она может помочь защитить трафик и изменить видимый сайтам IP-адрес.";
- }
+    if(/что такое vpn|vpn это|зачем.*vpn/.test(s)){
+        return "VPN — это технология, которая создаёт защищённое соединение между устройством и VPN-сервером. Она может помочь защитить трафик и изменить видимый сайтам IP-адрес.";
+    }
 
- if(/не работает|не подключ|ошибк|соединени/.test(s)){
-  return "Попробуй несколько шагов:\n1. Проверь интернет без VPN.\n2. Перезапусти приложение.\n3. Проверь обновления приложения.\n4. Попробуй подключиться ещё раз.\n\nЕсли не помогло — напиши специалисту @Mars17k2:\nhttps://t.me/Mars17k2";
- }
+    if(/не работает|не подключ|ошибк|соединени/.test(s)){
+        return "Попробуй несколько шагов:\n1. Проверь интернет без VPN.\n2. Перезапусти приложение.\n3. Проверь обновления приложения.\n4. Попробуй подключиться ещё раз.\n\nЕсли не помогло — напиши специалисту @Mars17k2:\nhttps://t.me/Mars17k2";
+    }
 
- if(/начать|подключ|пользоваться|бот/.test(s)){
-  return "Чтобы начать знакомство с Пульс VPN, открой официальный Telegram-бот:\nhttps://t.me/PULSeVPbot\n\nСледуй инструкциям бота. Если возникнут сложности — @Mars17k2.";
- }
+    if(/начать|подключ|пользоваться|бот/.test(s)){
+        return "Чтобы начать знакомство с Пульс VPN, открой официальный Telegram-бот:\nhttps://t.me/PULSeVPbot\n\nСледуй инструкциям бота. Если возникнут сложности — @Mars17k2.";
+    }
 
- if(/цена|стоим|тариф|сколько/.test(s)){
-  return "Актуальные цены и условия уточняй в официальном Telegram-боте:\nhttps://t.me/PULSeVPbot";
- }
+    if(/цена|стоим|тариф|сколько/.test(s)){
+        return "Актуальные цены и условия уточняй в официальном Telegram-боте:\nhttps://t.me/PULSeVPbot";
+    }
 
- if(/безопас|аноним|приват/.test(s)){
-  return "VPN может повысить приватность и защитить трафик, но не гарантирует полную анонимность. Не передавай никому пароли и коды подтверждения.";
- }
+    if(/безопас|аноним|приват/.test(s)){
+        return "VPN может повысить приватность и защитить трафик, но не гарантирует полную анонимность. Не передавай никому пароли и коды подтверждения.";
+    }
 
- return "У меня пока нет заготовленного ответа на этот вопрос. Чтобы не вводить тебя в заблуждение, обратись к специалисту Пульс VPN: @Mars17k2\nhttps://t.me/Mars17k2";
+    return "У меня пока нет заготовленного ответа на этот вопрос. Обратись к специалисту Пульс VPN: @Mars17k2\nhttps://t.me/Mars17k2";
+
 }
 
 function sendQuestion(q){
- q=q.trim();
- if(!q)return;
 
- addMessage(q,"user");
- question.value="";
- addMessage(getAnswer(q),"bot");
+    q = q.trim();
+
+    if(!q) return;
+
+    addMessage(q,"user");
+
+    question.value = "";
+
+    addMessage(getAnswer(q),"bot");
+
 }
 
-document.getElementById("chatForm").addEventListener("submit",function(e){
- e.preventDefault();
- sendQuestion(question.value);
+document.getElementById("chatForm")
+.addEventListener("submit",function(e){
+
+    e.preventDefault();
+
+    sendQuestion(question.value);
+
 });
 
 document.querySelectorAll("[data-q]").forEach(button=>{
- button.addEventListener("click",()=>{
-  sendQuestion(button.dataset.q);
- });
+
+    button.addEventListener("click",()=>{
+
+        sendQuestion(button.dataset.q);
+
+    });
+
 });
- 
-<style>
-/* ❄️ ПУЛЬС VPN — ЗИМНЯЯ ИГРА */
-#winter-game-canvas {
-  position: fixed;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 9990;
-  pointer-events: none;
-}
 
-#winter-game-panel {
-  position: fixed;
-  right: 14px;
-  bottom: 14px;
-  z-index: 9992;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  justify-content: flex-end;
-  max-width: calc(100vw - 28px);
-}
+/* НОВОГОДНЯЯ ГИРЛЯНДА */
 
-#winter-game-panel button {
-  border: 1px solid #d9efff;
-  border-radius: 22px;
-  padding: 11px 15px;
-  background: linear-gradient(135deg,#eaf8ff,#b9dfff);
-  color: #17213d;
-  font-weight: 800;
-  box-shadow: 0 3px 15px #8bdcff55;
-  cursor: pointer;
-}
+(()=>{
+    const root = document.querySelector("#festive-lights");
 
-#winter-game-panel button:active {
-  transform: scale(.96);
-}
+    const ns = "http://www.w3.org/2000/svg";
 
-#winter-game-status {
-  position: fixed;
-  left: 12px;
-  bottom: 18px;
-  z-index: 9992;
-  color: white;
-  background: #10172bdc;
-  border: 1px solid #bde8ff55;
-  border-radius: 14px;
-  padding: 9px 12px;
-  font: 13px Arial,sans-serif;
-  pointer-events: none;
-}
+    const colors = [
+        "#ff526f",
+        "#ffd45a",
+        "#43e0cf",
+        "#a78bfa",
+        "#62b9ff"
+    ];
 
-#winter-game-canvas.winter-building {
-  pointer-events: auto;
-  touch-action: none;
-  cursor: grab;
-}
+    function drawLights(){
 
-#winter-game-canvas.winter-building:active {
-  cursor: grabbing;
-}
-</style>
+        const w = innerWidth;
 
-<canvas id="winter-game-canvas"></canvas>
+        const n = Math.max(8,Math.ceil(w/38));
 
-<div id="winter-game-status">❄️ Снег падает…</div>
+        const step = w/n;
 
-<div id="winter-game-panel">
-  <button id="winter-build">❄️ Лепить снег</button>
-  <button id="winter-snowman" hidden>⛄ Слепить снеговика</button>
-</div>
+        const svg = document.createElementNS(ns,"svg");
 
-<script>
-(() => {
-  const canvas = document.getElementById("winter-game-canvas");
-  const ctx = canvas.getContext("2d");
-  const status = document.getElementById("winter-game-status");
-  const buildBtn = document.getElementById("winter-build");
-  const snowmanBtn = document.getElementById("winter-snowman");
+        svg.setAttribute("viewBox",`0 0 ${w} 34`);
 
-  let w, h, dpr;
-  let snow = 0;
-  let flakes = [];
-  let building = false;
-  let dragging = false;
-  let ball = null;
-  let snowmen = [];
-  let plow = null;
-  let last = 0;
-  let lastSnow = 0;
+        let wire = "M0 3";
 
-  function resize() {
-    dpr = Math.min(devicePixelRatio || 1, 2);
-    w = innerWidth;
-    h = innerHeight;
-    canvas.width = w * dpr;
-    canvas.height = h * dpr;
-    ctx.setTransform(dpr,0,0,dpr,0,0);
+        for(let i=0;i<n;i++){
 
-    flakes = Array.from({length: Math.min(120, Math.floor(w/5))}, () => ({
-      x: Math.random()*w,
-      y: Math.random()*h,
-      r: Math.random()*2.5+.7,
-      speed: Math.random()*1.1+.5,
-      drift: Math.random()*1.2-.6
-    }));
-  }
+            wire += ` Q${(i+.5)*step} 25 ${(i+1)*step} 3`;
 
-  function groundY() {
-    return h - Math.min(snow, 100);
-  }
+        }
 
-  function drawSnowman(s) {
-    const y = groundY() - s.size * 1.65;
-    const r = s.size;
+        svg.innerHTML = `
+            <path d="${wire}"
+                  fill="none"
+                  stroke="#233e3b"
+                  stroke-width="2"/>
+        `;
 
-    ctx.fillStyle = "#f4fbff";
-    ctx.strokeStyle = "#c5e5f7";
-    ctx.lineWidth = 2;
+        for(let i=0;i<n;i++){
 
-    ctx.beginPath();
-    ctx.arc(s.x,y+r*1.35,r*1.35,0,Math.PI*2);
-    ctx.fill(); ctx.stroke();
+            const x = (i+.5)*step;
 
-    ctx.beginPath();
-    ctx.arc(s.x,y-r*.25,r,0,Math.PI*2);
-    ctx.fill(); ctx.stroke();
+            const color = colors[i%colors.length];
 
-    ctx.beginPath();
-    ctx.arc(s.x,y-r*1.55,r*.72,0,Math.PI*2);
-    ctx.fill(); ctx.stroke();
+            const group = document.createElementNS(ns,"g");
 
-    // Глаза
-    ctx.fillStyle = "#18243a";
-    ctx.beginPath();
-    ctx.arc(s.x-r*.25,y-r*1.7,3,0,Math.PI*2);
-    ctx.arc(s.x+r*.25,y-r*1.7,3,0,Math.PI*2);
-    ctx.fill();
+            group.setAttribute(
+                "transform",
+                `translate(${x} 14)`
+            );
 
-    // Морковка
-    ctx.fillStyle = "#ff9b35";
-    ctx.beginPath();
-    ctx.moveTo(s.x,y-r*1.52);
-    ctx.lineTo(s.x+r*.55,y-r*1.4);
-    ctx.lineTo(s.x,y-r*1.32);
-    ctx.fill();
+            group.innerHTML = `
+                <rect x="-2.5"
+                      y="-3"
+                      width="5"
+                      height="5"
+                      rx="1"
+                      fill="#43544f"/>
 
-    // Шарф
-    ctx.fillStyle = "#8b64e8";
-    ctx.fillRect(s.x-r*.7,y-r*.95,r*1.4,6);
-    ctx.fillRect(s.x+r*.3,y-r*.95,6,r*.7);
+                <g class="bulb"
+                   style="color:${color};
+                   animation-delay:-${(i%7)*.39}s">
 
-    // Пуговицы
-    ctx.fillStyle = "#26324c";
-    [y-r*.1,y+r*.35].forEach(py => {
-      ctx.beginPath();
-      ctx.arc(s.x,py,3,0,Math.PI*2);
-      ctx.fill();
+                    <ellipse cy="7"
+                             rx="4.5"
+                             ry="6.5"
+                             fill="${color}"/>
+
+                    <ellipse cx="-1.4"
+                             cy="4.8"
+                             rx="1.2"
+                             ry="2"
+                             fill="#fff"
+                             opacity=".65"/>
+
+                </g>
+            `;
+
+            svg.append(group);
+
+        }
+
+        root.replaceChildren(svg);
+
+    }
+
+    drawLights();
+
+    addEventListener("resize",drawLights);
+
+})();
+
+/* ЗИМНЯЯ ИГРА */
+
+(()=>{
+
+    const canvas = document.querySelector("#winter");
+
+    const ctx = canvas.getContext("2d");
+
+    const zone = document.querySelector("#snow-touch");
+
+    const hint = document.querySelector("#snow-hint");
+
+    let w,h;
+
+    let snow = 18;
+
+    let cap = 0;
+
+    let truck = null;
+
+    let balls = [];
+
+    let drag = null;
+
+    let last = 0;
+
+    let flakes = [];
+
+    const spray = [];
+
+    const ground = ()=>h-snow;
+
+    function resize(){
+
+        w = innerWidth;
+        h = innerHeight;
+
+        const d = Math.min(devicePixelRatio||1,2);
+
+        canvas.width = w*d;
+        canvas.height = h*d;
+
+        ctx.setTransform(d,0,0,d,0,0);
+
+        /* УСИЛЕННЫЙ СНЕГОПАД */
+
+        flakes = Array.from({
+            length:w<600?100:150
+        },()=>({
+
+            x:Math.random()*w,
+            y:Math.random()*h,
+            r:.7+Math.random()*2.5,
+            v:25+Math.random()*55,
+            phase:Math.random()*6.28,
+            opacity:.4+Math.random()*.6
+
+        }));
+
+        balls.forEach(b=>{
+
+            b.x = Math.max(
+                b.r,
+                Math.min(w-b.r,b.x)
+            );
+
+        });
+
+    }
+
+    resize();
+
+    addEventListener("resize",resize);
+
+    /* СОЗДАНИЕ И ПЕРЕМЕЩЕНИЕ СНЕЖНЫХ ШАРОВ */
+
+    function start(e,b){
+
+        if(drag) return;
+
+        if(e.button!==0 && e.pointerType==="mouse") return;
+
+        e.preventDefault();
+
+        e.currentTarget.setPointerCapture(e.pointerId);
+
+        if(!b){
+
+            if(balls.length>=40){
+
+                hint.textContent = "❄️ Достигнут лимит снежных шаров";
+
+                return;
+
+            }
+
+            b = {
+                x:e.clientX,
+                y:ground()-9,
+                r:9,
+                support:null,
+                el:document.createElement("div")
+            };
+
+            b.el.className = "snow-grab";
+
+            document.body.append(b.el);
+
+            b.el.onpointerdown = e=>start(e,b);
+
+            balls.push(b);
+
+            drag = {
+                b,
+                roll:true,
+                x:e.clientX,
+                y:e.clientY,
+                id:e.pointerId
+            };
+
+            hint.textContent =
+                "❄️ Веди в сторону, чтобы увеличить ком";
+
+        }else{
+
+            drag = {
+                b,
+                roll:false,
+                x:e.clientX,
+                y:e.clientY,
+                id:e.pointerId
+            };
+
+            balls.forEach(q=>{
+
+                if(q.support===b) q.support=null;
+
+            });
+
+            b.support = null;
+
+            hint.textContent =
+                "⛄ Поставь шар на другой шар";
+
+        }
+
+    }
+
+    zone.onpointerdown = e=>start(e,null);
+
+    addEventListener("pointermove",e=>{
+
+        if(!drag||e.pointerId!==drag.id) return;
+
+        const b = drag.b;
+
+        if(drag.roll){
+
+            b.r = Math.min(
+                46,
+                b.r+Math.hypot(
+                    e.clientX-drag.x,
+                    e.clientY-drag.y
+                )*.055
+            );
+
+        }
+
+        b.x = Math.max(
+            b.r,
+            Math.min(w-b.r,e.clientX)
+        );
+
+        b.y = drag.roll
+            ? h-depth(b.x)-b.r
+            : Math.max(
+                b.r,
+                Math.min(h-depth(b.x)-b.r,e.clientY)
+            );
+
+        drag.x = e.clientX;
+        drag.y = e.clientY;
+
     });
 
-    // Шапка
-    ctx.fillStyle = "#273b69";
-    ctx.fillRect(s.x-r*.65,y-r*2.35,r*1.3,9);
-    ctx.fillRect(s.x-r*.4,y-r*2.8,r*.8,r*.48);
-  }
+    function release(e){
 
-  function draw() {
-    ctx.clearRect(0,0,w,h);
+        if(!drag||e.pointerId!==drag.id) return;
 
-    // Снегопад
-    ctx.fillStyle = "#f1f9ff";
-    flakes.forEach(f => {
-      f.y += f.speed;
-      f.x += f.drift;
-      if(f.y > h) { f.y = -5; f.x = Math.random()*w; }
-      if(f.x < 0) f.x = w;
-      if(f.x > w) f.x = 0;
-      ctx.globalAlpha = .8;
-      ctx.beginPath();
-      ctx.arc(f.x,f.y,f.r,0,Math.PI*2);
-      ctx.fill();
-    });
-    ctx.globalAlpha = 1;
+        const b = drag.b;
 
-    // Нижний сугроб
-    const gy = groundY();
-    ctx.fillStyle = "#e9f6ff";
-    ctx.beginPath();
-    ctx.moveTo(0,h);
-    ctx.lineTo(0,gy+8);
-    for(let x=0;x<=w;x+=20) {
-      ctx.lineTo(x,gy+Math.sin(x*.025)*3);
-    }
-    ctx.lineTo(w,h);
-    ctx.fill();
+        const q = balls.filter(q=>
 
-    // Снежинки на сугробе
-    ctx.fillStyle = "#fff";
-    for(let i=0;i<Math.min(snow*2,100);i++) {
-      const x=(i*83)%Math.max(w,1);
-      const y=gy+(i*17)%Math.max(h-gy,1);
-      ctx.fillRect(x,y,2,2);
+            q!==b &&
+            q.r>b.r &&
+            Math.abs(q.x-b.x)<q.r*.8 &&
+            b.y<q.y &&
+            Math.abs(
+                b.y+b.r-(q.y-q.r)
+            )<35 &&
+            !balls.some(z=>z.support===q)
+
+        ).sort((a,b)=>a.y-b.y)[0];
+
+        b.support = q||null;
+
+        drag = null;
+
+        if(b.support?.support){
+
+            hint.textContent = "⛄ Снеговик готов!";
+
+        }else{
+
+            hint.textContent =
+                "❄️ Зажми снег и веди • Собери 3 шара";
+
+        }
+
     }
 
-    // Снеговики
-    snowmen.forEach(drawSnowman);
+    addEventListener("pointerup",release);
 
-    // Катящийся шар
-    if(ball) {
-      ctx.fillStyle = "#f7fcff";
-      ctx.strokeStyle = "#c5e8ff";
-      ctx.lineWidth = 3;
-      ctx.beginPath();
-      ctx.arc(ball.x,ball.y,ball.r,0,Math.PI*2);
-      ctx.fill(); ctx.stroke();
+    addEventListener("pointercancel",release);
 
-      ctx.fillStyle = "#d9efff";
-      ctx.beginPath();
-      ctx.arc(ball.x-ball.r*.3,ball.y-ball.r*.3,ball.r*.18,0,Math.PI*2);
-      ctx.fill();
+    /* ВСПОМОГАТЕЛЬНЫЕ ФУНКЦИИ */
+
+    function circle(x,y,r,color){
+
+        ctx.fillStyle = color;
+
+        ctx.beginPath();
+
+        ctx.arc(x,y,r,0,Math.PI*2);
+
+        ctx.fill();
+
     }
 
-    // Экскаватор
-    if(plow) {
-      ctx.font = "42px serif";
-      ctx.fillText("🚜",plow.x,gy-5);
-      ctx.fillStyle = "#d7eaff";
-      ctx.fillRect(plow.x+15,gy-10,32,5);
-    }
-  }
+    function rect(x,y,a,b,color){
 
-  function loop(time) {
-    const dt = Math.min((time-last)/1000 || 0, .05);
-    last = time;
+        ctx.fillStyle = color;
 
-    // Снег постепенно копится
-    if(time-lastSnow > 350) {
-      snow = Math.min(snow+.35,110);
-      lastSnow = time;
+        ctx.fillRect(x,y,a,b);
+
     }
 
-    // Экскаватор приезжает при большом сугробе
-    if(snow >= 85 && !plow) {
-      plow = {x:-60};
-      status.textContent = "🚜 Экскаватор приехал чистить снег!";
+    /* ГЛУБИНА СНЕГА */
+
+    function depth(x){
+
+        if(!truck) return snow;
+
+        const k = Math.max(
+            0,
+            Math.min(1,(x-truck.x-95)/28)
+        );
+
+        return 12+(snow-12)*k*k*(3-2*k);
+
     }
 
-    if(plow) {
-      plow.x += 115*dt;
-      if(plow.x > w+70) {
-        plow = null;
-        snow = 8;
-        status.textContent = "❄️ Сугроб очищен! Снег снова падает";
-      }
+    /* ДЕТАЛИЗИРОВАННЫЙ СНЕГОУБОРЩИК */
+
+    function vehicle(x,y,t){
+
+        ctx.save();
+
+        ctx.translate(x,y);
+
+        function shape(points,fill,stroke){
+
+            ctx.beginPath();
+
+            points.forEach(([x,y],i)=>{
+
+                if(i) ctx.lineTo(x,y);
+
+                else ctx.moveTo(x,y);
+
+            });
+
+            ctx.closePath();
+
+            ctx.fillStyle = fill;
+
+            ctx.fill();
+
+            if(stroke){
+
+                ctx.strokeStyle = stroke;
+
+                ctx.lineWidth = 1.5;
+
+                ctx.stroke();
+
+            }
+
+        }
+
+        function metal(y1,y2){
+
+            const z = ctx.createLinearGradient(
+                0,y1,0,y2
+            );
+
+            z.addColorStop(0,"#ffe58a");
+            z.addColorStop(.4,"#efb52d");
+            z.addColorStop(1,"#a85e0a");
+
+            return z;
+
+        }
+
+        /* ТЕНЬ */
+
+        ctx.fillStyle = "#182a4355";
+
+        ctx.beginPath();
+
+        ctx.ellipse(55,2,61,6,0,0,Math.PI*2);
+
+        ctx.fill();
+
+        /* КОРПУС */
+
+        shape([
+            [0,-16],[0,-36],[8,-42],
+            [38,-42],[44,-27],[78,-27],
+            [83,-12],[4,-12]
+        ],metal(-42,-12),"#80510e");
+
+        /* КАБИНА */
+
+        shape([
+            [29,-35],[32,-67],
+            [65,-67],[72,-35]
+        ],"#25374a","#eab332");
+
+        shape([
+            [35,-61],[48,-61],
+            [48,-39],[33,-39]
+        ],"#83b6cf");
+
+        shape([
+            [52,-61],[62,-61],
+            [67,-39],[52,-39]
+        ],"#4d7897");
+
+        shape([
+            [28,-68],[67,-68],
+            [70,-63],[27,-63]
+        ],metal(-69,-63));
+
+        /* СНЕГ НА КРЫШЕ */
+
+        shape([
+            [27,-68],[30,-72],[39,-73],
+            [47,-71],[56,-73],[65,-71],
+            [69,-68]
+        ],"#eef8ff");
+
+        /* РЕШЁТКА */
+
+        for(let i=0;i<5;i++){
+
+            rect(
+                5+i*4,-35,2,12,
+                "#694919"
+            );
+
+        }
+
+        /* СТУПЕНЬКИ */
+
+        rect(38,-33,12,3,"#222e3d");
+        rect(42,-25,12,3,"#222e3d");
+        rect(42,-18,12,3,"#222e3d");
+
+        /* ВРАЩАЮЩИЕСЯ КОЛЁСА */
+
+        for(const cx of [17,65]){
+
+            circle(cx,-13,15,"#15202d");
+
+            ctx.save();
+
+            ctx.translate(cx,-13);
+
+            ctx.rotate(x/15);
+
+            for(let i=0;i<12;i++){
+
+                ctx.rotate(Math.PI/6);
+
+                rect(-2,-14,4,4,"#475361");
+
+            }
+
+            circle(0,0,9,"#c38a22");
+            circle(0,0,5,"#eac35f");
+            circle(0,0,2,"#303c49");
+
+            ctx.restore();
+
+        }
+
+        /* ГИДРАВЛИКА */
+
+        shape([
+            [66,-35],[73,-38],
+            [102,-14],[97,-8]
+        ],metal(-38,-8),"#80510e");
+
+        ctx.strokeStyle = "#d5e0e7";
+
+        ctx.lineWidth = 3;
+
+        ctx.beginPath();
+
+        ctx.moveTo(72,-30);
+
+        ctx.lineTo(98,-17);
+
+        ctx.stroke();
+
+        /* ПЕРЕДНИЙ КОВШ */
+
+        shape([
+            [97,-23],[105,-23],
+            [111,-5],[125,0],
+            [96,0],[91,-7]
+        ],"#526678","#263746");
+
+        shape([
+            [97,-20],[102,-20],
+            [108,-5],[121,-2],
+            [98,-2]
+        ],"#9baebc");
+
+        rect(112,-2,14,2,"#d7e3ec");
+
+        /* ФАРЫ */
+
+        const beam = ctx.createLinearGradient(
+            76,-33,150,-12
+        );
+
+        beam.addColorStop(0,"#fff0ad66");
+        beam.addColorStop(1,"#fff0ad00");
+
+        shape([
+            [76,-36],[150,-28],
+            [150,5],[76,-30]
+        ],beam);
+
+        ctx.shadowColor = "#fff4b0";
+
+        ctx.shadowBlur = 10;
+
+        circle(76,-33,3,"#fff5b9");
+
+        ctx.shadowBlur = 0;
+
+        /* ПРОБЛЕСКОВЫЙ МАЯЧОК */
+
+        rect(47,-78,8,5,"#bd7715");
+
+        if(Math.sin(t/120)>0){
+
+            ctx.shadowColor = "#ffbf35";
+
+            ctx.shadowBlur = 14;
+
+            circle(51,-78,4,"#ffdc62");
+
+            ctx.shadowBlur = 0;
+
+        }
+
+        ctx.restore();
+
     }
 
-    draw();
-    requestAnimationFrame(loop);
-  }
+    /* СНЕЖНЫЕ ШАРЫ */
 
-  function pointerDown(e) {
-    if(!building) return;
-    e.preventDefault();
-    dragging = true;
-    const rect = canvas.getBoundingClientRect();
-    ball = {
-      x:e.clientX-rect.left,
-      y:e.clientY-rect.top,
-      r:12,
-      distance:0
-    };
-    canvas.setPointerCapture(e.pointerId);
-  }
+    function drawBall(b){
 
-  function pointerMove(e) {
-    if(!dragging || !ball) return;
-    e.preventDefault();
-    const rect = canvas.getBoundingClientRect();
-    const x=e.clientX-rect.left;
-    const y=e.clientY-rect.top;
-    const dx=x-ball.x, dy=y-ball.y;
+        const grad = ctx.createRadialGradient(
+            b.x-b.r*.3,
+            b.y-b.r*.4,
+            1,
+            b.x,
+            b.y,
+            b.r
+        );
 
-    ball.distance += Math.hypot(dx,dy);
-    ball.x=x;
-    ball.y=y;
-    ball.r=Math.min(12+ball.distance*.045,32);
-    ball.y=Math.min(ball.y,groundY()-ball.r);
-    snowmanBtn.hidden = ball.r < 22;
-  }
+        grad.addColorStop(0,"#ffffff");
+        grad.addColorStop(.5,"#edf7ff");
+        grad.addColorStop(1,"#b8d9ed");
 
-  function pointerUp() {
-    if(!dragging) return;
-    dragging = false;
-    if(ball) {
-      ball.y = groundY()-ball.r;
-      status.textContent = "⛄ Шар готов! Можно лепить снеговика";
+        circle(b.x,b.y,b.r,grad);
+
+        /* СНЕЖНАЯ ТЕКСТУРА */
+
+        for(let i=0;i<18;i++){
+
+            const angle = i*2.399;
+
+            const r = b.r*.8*Math.sqrt(i/18);
+
+            circle(
+                b.x+Math.cos(angle)*r,
+                b.y+Math.sin(angle)*r,
+                .6,
+                "#ffffff88"
+            );
+
+        }
+
+        Object.assign(b.el.style,{
+
+            left:b.x-b.r+"px",
+            top:b.y-b.r+"px",
+            width:2*b.r+"px",
+            height:2*b.r+"px"
+
+        });
+
     }
-  }
 
-  buildBtn.addEventListener("click", () => {
-    building = !building;
-    canvas.classList.toggle("winter-building",building);
-    buildBtn.textContent = building ? "✋ Закончить лепку" : "❄️ Лепить снег";
-    status.textContent = building
-      ? "❄️ Веди пальцем или мышкой по экрану!"
-      : "☃️ Снегопад продолжается";
-  });
+    /* УКРАШЕНИЕ ГОТОВОГО СНЕГОВИКА */
 
-  snowmanBtn.addEventListener("click", () => {
-    if(!ball || ball.r < 22) return;
-    snowmen.push({
-      x:Math.max(45,Math.min(w-45,ball.x)),
-      size:Math.min(ball.r,28)
-    });
-    ball = null;
-    snowmanBtn.hidden = true;
-    status.textContent = "⛄ Снеговик готов! Какой красавец!";
-  });
+    function drawFace(b){
 
-  canvas.addEventListener("pointerdown",pointerDown);
-  canvas.addEventListener("pointermove",pointerMove);
-  canvas.addEventListener("pointerup",pointerUp);
-  canvas.addEventListener("pointercancel",pointerUp);
+        circle(
+            b.x-b.r*.3,
+            b.y-b.r*.2,
+            2.5,
+            "#18243a"
+        );
 
-  window.addEventListener("resize",resize);
-  resize();
-  requestAnimationFrame(loop);
+        circle(
+            b.x+b.r*.3,
+            b.y-b.r*.2,
+            2.5,
+            "#18243a"
+        );
+
+        /* МОРКОВКА */
+
+        ctx.fillStyle = "#ff942e";
+
+        ctx.beginPath();
+
+        ctx.moveTo(b.x,b.y);
+
+        ctx.lineTo(
+            b.x+b.r*.65,
+            b.y+b.r*.12
+        );
+
+        ctx.lineTo(
+            b.x,
+            b.y+b.r*.2
+        );
+
+        ctx.fill();
+
+        /* УЛЫБКА */
+
+        for(let i=0;i<5;i++){
+
+            const x = b.x+(i-2)*b.r*.15;
+
+            const y = b.y+b.r*.38+
+                (1-Math.abs(i-2)/2)*b.r*.12;
+
+            circle(x,y,1.3,"#26324c");
+
+        }
+
+        /* ШАРФ */
+
+        rect(
+            b.x-b.r*.8,
+            b.y+b.r*.8,
+            b.r*1.6,
+            6,
+            "#9364ed"
+        );
+
+        rect(
+            b.x+b.r*.35,
+            b.y+b.r*.8,
+            6,
+            b.r*.9,
+            "#7543d7"
+        );
+
+        /* ПУГОВИЦЫ */
+
+        const middle = b.support;
+
+        circle(
+            middle.x,
+            middle.y-middle.r*.25,
+            2.5,
+            "#26324c"
+        );
+
+        circle(
+            middle.x,
+            middle.y+middle.r*.25,
+            2.5,
+            "#26324c"
+        );
+
+    }
+
+    /* ОСНОВНАЯ АНИМАЦИЯ */
+
+    function frame(t){
+
+        const dt = Math.min(
+            .05,
+            (t-last)/1000||0
+        );
+
+        last = t;
+
+        /* НАКОПЛЕНИЕ СНЕГА */
+
+        snow = Math.min(85,snow+dt*.85);
+
+        /* СНЕГ НА КНОПКАХ — МАКСИМУМ 8 PX */
+
+        cap = Math.min(8,cap+dt*.12);
+
+        document.documentElement.style.setProperty(
+            "--cap",
+            cap+"px"
+        );
+
+        /* ВЫЕЗД СНЕГОУБОРЩИКА */
+
+        if(snow>=85&&!truck){
+
+            truck = {x:-140};
+
+            if(!drag){
+
+                hint.textContent =
+                    "🚜 Снегоуборщик приехал чистить снег!";
+
+            }
+
+        }
+
+        if(truck){
+
+            truck.x += 85*dt;
+
+            if(truck.x>w+150){
+
+                truck = null;
+
+                snow = 12;
+
+                if(!drag){
+
+                    hint.textContent =
+                        "❄️ Снег убран! Можно лепить новые комья";
+
+                }
+
+            }
+
+        }
+
+        zone.style.height = snow+"px";
+
+        ctx.clearRect(0,0,w,h);
+
+        /* ПАДАЮЩИЙ СНЕГ */
+
+        for(const f of flakes){
+
+            f.y += f.v*dt;
+
+            f.x += Math.sin(
+                t*.001+f.phase
+            )*18*dt;
+
+            if(f.x<0) f.x=w;
+
+            if(f.x>w) f.x=0;
+
+            if(f.y>h){
+
+                f.y=-5;
+
+                f.x=Math.random()*w;
+
+            }
+
+            ctx.globalAlpha = f.opacity;
+
+            circle(
+                f.x,
+                f.y,
+                f.r,
+                "#eff8ff"
+            );
+
+        }
+
+        ctx.globalAlpha = 1;
+
+        /* ОБЪЁМНЫЙ СУГРОБ */
+
+        const snowGradient =
+            ctx.createLinearGradient(
+                0,h-snow,0,h
+            );
+
+        snowGradient.addColorStop(0,"#ffffff");
+        snowGradient.addColorStop(.35,"#eaf6ff");
+        snowGradient.addColorStop(1,"#b8d5eb");
+
+        ctx.fillStyle = snowGradient;
+
+        ctx.beginPath();
+
+        ctx.moveTo(0,h);
+
+        for(let x=0;x<=w+10;x+=10){
+
+            ctx.lineTo(
+                x,
+                h-depth(x)+
+                Math.sin(x*.035)*2
+            );
+
+        }
+
+        ctx.lineTo(w,h);
+
+        ctx.closePath();
+
+        ctx.fill();
+
+        /* БЛЕСТЯЩИЕ КРИСТАЛЛЫ СНЕГА */
+
+        for(let i=0;i<100;i++){
+
+            const x = (i*83)%Math.max(w,1);
+
+            const d = depth(x);
+
+            const y = h-d+
+                (i*17)%Math.max(d,1);
+
+            circle(
+                x,y,
+                .6+(i%3)*.25,
+                "#ffffffaa"
+            );
+
+        }
+
+        /* ФИЗИКА СНЕЖНЫХ ШАРОВ */
+
+        for(let i=0;i<balls.length;i++){
+
+            for(const b of balls){
+
+                if(drag?.b===b) continue;
+
+                if(b.support){
+
+                    b.x = b.support.x;
+
+                    b.y = b.support.y-
+                        b.support.r-b.r+2;
+
+                }else{
+
+                    b.y = h-depth(b.x)-b.r;
+
+                }
+
+            }
+
+        }
+
+        for(const b of balls){
+
+            drawBall(b);
+
+        }
+
+        for(const b of balls){
+
+            if(b.support?.support){
+
+                drawFace(b);
+
+            }
+
+        }
+
+        /* УБОРКА СНЕГА */
+
+        if(truck){
+
+            const px = truck.x+122;
+
+            const py = h-depth(px);
+
+            /* РАЗЛЕТАЮЩИЕСЯ ЧАСТИЦЫ */
+
+            for(let i=0;i<3;i++){
+
+                if(px>0&&px<w){
+
+                    spray.push({
+
+                        x:px,
+                        y:py,
+                        vx:25+Math.random()*65,
+                        vy:-35-Math.random()*100,
+                        r:1+Math.random()*3,
+                        life:.5+Math.random()*.5
+
+                    });
+
+                }
+
+            }
+
+            vehicle(truck.x,h-12,t);
+
+        }
+
+        /* АНИМАЦИЯ СНЕЖНЫХ ЧАСТИЦ */
+
+        for(let i=spray.length-1;i>=0;i--){
+
+            const p = spray[i];
+
+            p.life -= dt;
+
+            p.x += p.vx*dt;
+
+            p.y += p.vy*dt;
+
+            p.vy += 180*dt;
+
+            if(p.life<=0||p.y>h){
+
+                spray.splice(i,1);
+
+                continue;
+
+            }
+
+            ctx.globalAlpha = Math.min(
+                1,p.life*2
+            );
+
+            circle(
+                p.x,
+                p.y,
+                p.r,
+                "#f5fbff"
+            );
+
+            ctx.globalAlpha = 1;
+
+        }
+
+        requestAnimationFrame(frame);
+
+    }
+
+    requestAnimationFrame(frame);
+
 })();
 </script>
-
 
 </body>
 </html>
