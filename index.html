@@ -622,6 +622,337 @@ document.querySelectorAll("[data-q]").forEach(button=>{
  });
 });
 </script>
+  
+<style>
+/* ❄️ ПУЛЬС VPN — ЗИМНЯЯ ИГРА */
+#winter-game-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 9990;
+  pointer-events: none;
+}
+
+#winter-game-panel {
+  position: fixed;
+  right: 14px;
+  bottom: 14px;
+  z-index: 9992;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: flex-end;
+  max-width: calc(100vw - 28px);
+}
+
+#winter-game-panel button {
+  border: 1px solid #d9efff;
+  border-radius: 22px;
+  padding: 11px 15px;
+  background: linear-gradient(135deg,#eaf8ff,#b9dfff);
+  color: #17213d;
+  font-weight: 800;
+  box-shadow: 0 3px 15px #8bdcff55;
+  cursor: pointer;
+}
+
+#winter-game-panel button:active {
+  transform: scale(.96);
+}
+
+#winter-game-status {
+  position: fixed;
+  left: 12px;
+  bottom: 18px;
+  z-index: 9992;
+  color: white;
+  background: #10172bdc;
+  border: 1px solid #bde8ff55;
+  border-radius: 14px;
+  padding: 9px 12px;
+  font: 13px Arial,sans-serif;
+  pointer-events: none;
+}
+
+#winter-game-canvas.winter-building {
+  pointer-events: auto;
+  touch-action: none;
+  cursor: grab;
+}
+
+#winter-game-canvas.winter-building:active {
+  cursor: grabbing;
+}
+</style>
+
+<canvas id="winter-game-canvas"></canvas>
+
+<div id="winter-game-status">❄️ Снег падает…</div>
+
+<div id="winter-game-panel">
+  <button id="winter-build">❄️ Лепить снег</button>
+  <button id="winter-snowman" hidden>⛄ Слепить снеговика</button>
+</div>
+
+<script>
+(() => {
+  const canvas = document.getElementById("winter-game-canvas");
+  const ctx = canvas.getContext("2d");
+  const status = document.getElementById("winter-game-status");
+  const buildBtn = document.getElementById("winter-build");
+  const snowmanBtn = document.getElementById("winter-snowman");
+
+  let w, h, dpr;
+  let snow = 0;
+  let flakes = [];
+  let building = false;
+  let dragging = false;
+  let ball = null;
+  let snowmen = [];
+  let plow = null;
+  let last = 0;
+  let lastSnow = 0;
+
+  function resize() {
+    dpr = Math.min(devicePixelRatio || 1, 2);
+    w = innerWidth;
+    h = innerHeight;
+    canvas.width = w * dpr;
+    canvas.height = h * dpr;
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+
+    flakes = Array.from({length: Math.min(120, Math.floor(w/5))}, () => ({
+      x: Math.random()*w,
+      y: Math.random()*h,
+      r: Math.random()*2.5+.7,
+      speed: Math.random()*1.1+.5,
+      drift: Math.random()*1.2-.6
+    }));
+  }
+
+  function groundY() {
+    return h - Math.min(snow, 100);
+  }
+
+  function drawSnowman(s) {
+    const y = groundY() - s.size * 1.65;
+    const r = s.size;
+
+    ctx.fillStyle = "#f4fbff";
+    ctx.strokeStyle = "#c5e5f7";
+    ctx.lineWidth = 2;
+
+    ctx.beginPath();
+    ctx.arc(s.x,y+r*1.35,r*1.35,0,Math.PI*2);
+    ctx.fill(); ctx.stroke();
+
+    ctx.beginPath();
+    ctx.arc(s.x,y-r*.25,r,0,Math.PI*2);
+    ctx.fill(); ctx.stroke();
+
+    ctx.beginPath();
+    ctx.arc(s.x,y-r*1.55,r*.72,0,Math.PI*2);
+    ctx.fill(); ctx.stroke();
+
+    // Глаза
+    ctx.fillStyle = "#18243a";
+    ctx.beginPath();
+    ctx.arc(s.x-r*.25,y-r*1.7,3,0,Math.PI*2);
+    ctx.arc(s.x+r*.25,y-r*1.7,3,0,Math.PI*2);
+    ctx.fill();
+
+    // Морковка
+    ctx.fillStyle = "#ff9b35";
+    ctx.beginPath();
+    ctx.moveTo(s.x,y-r*1.52);
+    ctx.lineTo(s.x+r*.55,y-r*1.4);
+    ctx.lineTo(s.x,y-r*1.32);
+    ctx.fill();
+
+    // Шарф
+    ctx.fillStyle = "#8b64e8";
+    ctx.fillRect(s.x-r*.7,y-r*.95,r*1.4,6);
+    ctx.fillRect(s.x+r*.3,y-r*.95,6,r*.7);
+
+    // Пуговицы
+    ctx.fillStyle = "#26324c";
+    [y-r*.1,y+r*.35].forEach(py => {
+      ctx.beginPath();
+      ctx.arc(s.x,py,3,0,Math.PI*2);
+      ctx.fill();
+    });
+
+    // Шапка
+    ctx.fillStyle = "#273b69";
+    ctx.fillRect(s.x-r*.65,y-r*2.35,r*1.3,9);
+    ctx.fillRect(s.x-r*.4,y-r*2.8,r*.8,r*.48);
+  }
+
+  function draw() {
+    ctx.clearRect(0,0,w,h);
+
+    // Снегопад
+    ctx.fillStyle = "#f1f9ff";
+    flakes.forEach(f => {
+      f.y += f.speed;
+      f.x += f.drift;
+      if(f.y > h) { f.y = -5; f.x = Math.random()*w; }
+      if(f.x < 0) f.x = w;
+      if(f.x > w) f.x = 0;
+      ctx.globalAlpha = .8;
+      ctx.beginPath();
+      ctx.arc(f.x,f.y,f.r,0,Math.PI*2);
+      ctx.fill();
+    });
+    ctx.globalAlpha = 1;
+
+    // Нижний сугроб
+    const gy = groundY();
+    ctx.fillStyle = "#e9f6ff";
+    ctx.beginPath();
+    ctx.moveTo(0,h);
+    ctx.lineTo(0,gy+8);
+    for(let x=0;x<=w;x+=20) {
+      ctx.lineTo(x,gy+Math.sin(x*.025)*3);
+    }
+    ctx.lineTo(w,h);
+    ctx.fill();
+
+    // Снежинки на сугробе
+    ctx.fillStyle = "#fff";
+    for(let i=0;i<Math.min(snow*2,100);i++) {
+      const x=(i*83)%Math.max(w,1);
+      const y=gy+(i*17)%Math.max(h-gy,1);
+      ctx.fillRect(x,y,2,2);
+    }
+
+    // Снеговики
+    snowmen.forEach(drawSnowman);
+
+    // Катящийся шар
+    if(ball) {
+      ctx.fillStyle = "#f7fcff";
+      ctx.strokeStyle = "#c5e8ff";
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.arc(ball.x,ball.y,ball.r,0,Math.PI*2);
+      ctx.fill(); ctx.stroke();
+
+      ctx.fillStyle = "#d9efff";
+      ctx.beginPath();
+      ctx.arc(ball.x-ball.r*.3,ball.y-ball.r*.3,ball.r*.18,0,Math.PI*2);
+      ctx.fill();
+    }
+
+    // Экскаватор
+    if(plow) {
+      ctx.font = "42px serif";
+      ctx.fillText("🚜",plow.x,gy-5);
+      ctx.fillStyle = "#d7eaff";
+      ctx.fillRect(plow.x+15,gy-10,32,5);
+    }
+  }
+
+  function loop(time) {
+    const dt = Math.min((time-last)/1000 || 0, .05);
+    last = time;
+
+    // Снег постепенно копится
+    if(time-lastSnow > 350) {
+      snow = Math.min(snow+.35,110);
+      lastSnow = time;
+    }
+
+    // Экскаватор приезжает при большом сугробе
+    if(snow >= 85 && !plow) {
+      plow = {x:-60};
+      status.textContent = "🚜 Экскаватор приехал чистить снег!";
+    }
+
+    if(plow) {
+      plow.x += 115*dt;
+      if(plow.x > w+70) {
+        plow = null;
+        snow = 8;
+        status.textContent = "❄️ Сугроб очищен! Снег снова падает";
+      }
+    }
+
+    draw();
+    requestAnimationFrame(loop);
+  }
+
+  function pointerDown(e) {
+    if(!building) return;
+    e.preventDefault();
+    dragging = true;
+    const rect = canvas.getBoundingClientRect();
+    ball = {
+      x:e.clientX-rect.left,
+      y:e.clientY-rect.top,
+      r:12,
+      distance:0
+    };
+    canvas.setPointerCapture(e.pointerId);
+  }
+
+  function pointerMove(e) {
+    if(!dragging || !ball) return;
+    e.preventDefault();
+    const rect = canvas.getBoundingClientRect();
+    const x=e.clientX-rect.left;
+    const y=e.clientY-rect.top;
+    const dx=x-ball.x, dy=y-ball.y;
+
+    ball.distance += Math.hypot(dx,dy);
+    ball.x=x;
+    ball.y=y;
+    ball.r=Math.min(12+ball.distance*.045,32);
+    ball.y=Math.min(ball.y,groundY()-ball.r);
+    snowmanBtn.hidden = ball.r < 22;
+  }
+
+  function pointerUp() {
+    if(!dragging) return;
+    dragging = false;
+    if(ball) {
+      ball.y = groundY()-ball.r;
+      status.textContent = "⛄ Шар готов! Можно лепить снеговика";
+    }
+  }
+
+  buildBtn.addEventListener("click", () => {
+    building = !building;
+    canvas.classList.toggle("winter-building",building);
+    buildBtn.textContent = building ? "✋ Закончить лепку" : "❄️ Лепить снег";
+    status.textContent = building
+      ? "❄️ Веди пальцем или мышкой по экрану!"
+      : "☃️ Снегопад продолжается";
+  });
+
+  snowmanBtn.addEventListener("click", () => {
+    if(!ball || ball.r < 22) return;
+    snowmen.push({
+      x:Math.max(45,Math.min(w-45,ball.x)),
+      size:Math.min(ball.r,28)
+    });
+    ball = null;
+    snowmanBtn.hidden = true;
+    status.textContent = "⛄ Снеговик готов! Какой красавец!";
+  });
+
+  canvas.addEventListener("pointerdown",pointerDown);
+  canvas.addEventListener("pointermove",pointerMove);
+  canvas.addEventListener("pointerup",pointerUp);
+  canvas.addEventListener("pointercancel",pointerUp);
+
+  window.addEventListener("resize",resize);
+  resize();
+  requestAnimationFrame(loop);
+})();
+</script>
+
 
 </body>
 </html>
