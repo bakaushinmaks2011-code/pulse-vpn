@@ -5,7 +5,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#090d18">
+<meta name="description" content="Пульс VPN — свобода в сети.">
 <title>Пульс VPN — свобода в сети</title>
+
 <style>
 :root {
   --bg:#090d18;
@@ -15,58 +17,333 @@
   --purple:#9b7bff;
   --cyan:#43e0cf;
 }
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{
- margin:0;background:radial-gradient(ellipse at 75% 5%,#282052,transparent 40%),var(--bg);
- color:var(--text);font:16px/1.6 system-ui,sans-serif
+
+* { box-sizing:border-box; }
+
+html { scroll-behavior:smooth; }
+
+body {
+  margin:0;
+  background:radial-gradient(ellipse at 75% 5%,#282052,transparent 40%),var(--bg);
+  color:var(--text);
+  font:16px/1.6 system-ui,sans-serif;
+  overflow-x:hidden;
 }
-a{color:inherit;text-decoration:none}
-.wrap{width:min(1050px,92%);margin:auto}
-header{padding:22px 0;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
-.brand{font-size:23px;font-weight:900}
-.brand span{color:var(--cyan)}
-nav{display:flex;gap:17px;flex-wrap:wrap;color:var(--muted)}
-nav a:hover{color:white}
-section{padding:55px 0;scroll-margin-top:20px}
-.hero{padding:85px 0;max-width:760px}
-.eyebrow{color:var(--cyan);font-weight:bold;letter-spacing:2px;text-transform:uppercase}
-h1{font-size:clamp(42px,8vw,76px);line-height:1.05;margin:18px 0}
-h1 em{font-style:normal;background:linear-gradient(90deg,var(--purple),var(--cyan));background-clip:text;color:transparent}
-h2{font-size:clamp(27px,5vw,40px);margin:0 0 15px}
-h3{margin:8px 0}
-.lead,.sub,.card p,.hint{color:var(--muted)}
-.lead{font-size:19px;max-width:700px}
-.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}
-.btn{display:inline-block;border:0;border-radius:12px;padding:13px 20px;font-weight:800;cursor:pointer;background:linear-gradient(100deg,#8664f5,#27bfb7);color:#07111a;font-size:15px}
-.btn.alt{background:#172238;border:1px solid #35435e;color:white}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px;margin-top:25px}
-.card,.band,.chat{background:linear-gradient(145deg,#141f33,#0e1626);border:1px solid #293852;border-radius:18px;padding:23px}
-.card p{margin-bottom:0}
-.band{background:linear-gradient(110deg,#181735,#102a32)}
-form{display:grid;gap:13px;max-width:650px;margin-top:22px}
-label{display:grid;gap:6px;color:var(--muted)}
-input,textarea{width:100%;padding:13px;border-radius:10px;border:1px solid #35435e;background:#0d1524;color:white;font:inherit}
-textarea{min-height:90px}
-.chat{max-width:750px;margin-top:20px}
-.messages{display:grid;gap:12px;max-height:380px;overflow:auto;margin-bottom:15px}
-.msg{padding:12px 15px;border-radius:13px;white-space:pre-wrap;max-width:92%}
-.bot{background:#1b2940;justify-self:start}
-.user{background:#30305c;justify-self:end}
-.chatbar{display:flex;gap:9px}
-.chatbar input{flex:1;min-width:0}
-.quick{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
-.quick button{background:#172238;color:white;border:1px solid #35435e;padding:8px 12px;border-radius:20px;cursor:pointer}
-footer{border-top:1px solid #263249;padding:30px 0;color:#657087;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-@media(max-width:700px){
- header{align-items:flex-start;flex-direction:column}
- .grid{grid-template-columns:1fr}
- .hero{padding:55px 0}
- .chatbar{flex-direction:column}
- section{padding:40px 0}
+
+a { color:inherit; text-decoration:none; }
+
+.wrap {
+  width:min(1050px,92%);
+  margin:auto;
+}
+
+/* АНИМИРОВАННЫЙ ФОН */
+
+body::before {
+  content:"";
+  position:fixed;
+  inset:-30%;
+  z-index:0;
+  pointer-events:none;
+  background:
+    radial-gradient(ellipse at 20% 30%,#7046d955,transparent 35%),
+    radial-gradient(ellipse at 75% 25%,#20d9c455,transparent 32%),
+    radial-gradient(ellipse at 50% 80%,#5932a944,transparent 38%);
+  filter:blur(55px);
+  animation:pulseBackground 16s ease-in-out infinite alternate;
+}
+
+body > * {
+  position:relative;
+  z-index:1;
+}
+
+@keyframes pulseBackground {
+  0% { transform:translate(-3%,-2%) scale(1); }
+  50% { transform:translate(3%,2%) scale(1.08); }
+  100% { transform:translate(-2%,4%) scale(1.02); }
+}
+
+/* ШАПКА */
+
+header {
+  padding:22px 0;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:20px;
+  flex-wrap:wrap;
+}
+
+.brand {
+  font-size:23px;
+  font-weight:900;
+}
+
+.brand span { color:var(--cyan); }
+
+nav {
+  display:flex;
+  gap:17px;
+  flex-wrap:wrap;
+  color:var(--muted);
+}
+
+nav a { transition:color .2s; }
+nav a:hover { color:var(--cyan); }
+
+/* ОСНОВНЫЕ БЛОКИ */
+
+section {
+  padding:55px 0;
+  scroll-margin-top:20px;
+}
+
+.hero {
+  padding:85px 0;
+  max-width:760px;
+}
+
+.eyebrow {
+  color:var(--cyan);
+  font-weight:bold;
+  letter-spacing:2px;
+  text-transform:uppercase;
+}
+
+h1 {
+  font-size:clamp(42px,8vw,76px);
+  line-height:1.05;
+  margin:18px 0;
+}
+
+h1 em {
+  font-style:normal;
+  background:linear-gradient(90deg,var(--purple),var(--cyan));
+  background-clip:text;
+  color:transparent;
+}
+
+h2 {
+  font-size:clamp(27px,5vw,40px);
+  margin:0 0 15px;
+}
+
+h3 { margin:8px 0; }
+
+.lead,.sub,.card p,.hint {
+  color:var(--muted);
+}
+
+.lead {
+  font-size:19px;
+  max-width:700px;
+}
+
+/* КНОПКИ */
+
+.actions {
+  display:flex;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-top:25px;
+}
+
+.btn {
+  display:inline-block;
+  border:0;
+  border-radius:12px;
+  padding:13px 20px;
+  font-weight:800;
+  cursor:pointer;
+  background:linear-gradient(100deg,#8664f5,#27bfb7);
+  color:#07111a;
+  font-size:15px;
+  transition:transform .25s,box-shadow .25s;
+}
+
+.btn:hover {
+  transform:translateY(-3px);
+  box-shadow:0 8px 25px #43e0cf35;
+}
+
+.btn.alt {
+  background:#172238;
+  border:1px solid #35435e;
+  color:white;
+}
+
+/* КАРТОЧКИ */
+
+.grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:17px;
+  margin-top:25px;
+}
+
+.card,.band,.chat {
+  background:linear-gradient(145deg,#141f33,#0e1626);
+  border:1px solid #293852;
+  border-radius:18px;
+  padding:23px;
+}
+
+.card {
+  transition:transform .3s,border-color .3s,box-shadow .3s;
+}
+
+.card:hover {
+  transform:translateY(-6px);
+  border-color:#43e0cf88;
+  box-shadow:0 12px 35px #43e0cf18;
+}
+
+.card p { margin-bottom:0; }
+
+.band {
+  background:linear-gradient(110deg,#181735,#102a32);
+}
+
+/* ФОРМА */
+
+form {
+  display:grid;
+  gap:13px;
+  max-width:650px;
+  margin-top:22px;
+}
+
+label {
+  display:grid;
+  gap:6px;
+  color:var(--muted);
+}
+
+input,textarea {
+  width:100%;
+  padding:13px;
+  border-radius:10px;
+  border:1px solid #35435e;
+  background:#0d1524;
+  color:white;
+  font:inherit;
+}
+
+input:focus,textarea:focus {
+  outline:1px solid var(--cyan);
+  border-color:var(--cyan);
+}
+
+textarea {
+  min-height:90px;
+  resize:vertical;
+}
+
+/* ЧАТ ПУЛЬС AI */
+
+.chat {
+  max-width:750px;
+  margin-top:20px;
+}
+
+.messages {
+  display:grid;
+  gap:12px;
+  max-height:380px;
+  overflow:auto;
+  margin-bottom:15px;
+}
+
+.msg {
+  padding:12px 15px;
+  border-radius:13px;
+  white-space:pre-wrap;
+  max-width:92%;
+}
+
+.bot {
+  background:#1b2940;
+  justify-self:start;
+}
+
+.user {
+  background:#30305c;
+  justify-self:end;
+}
+
+.chatbar {
+  display:flex;
+  gap:9px;
+}
+
+.chatbar input {
+  flex:1;
+  min-width:0;
+}
+
+.quick {
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  margin:12px 0;
+}
+
+.quick button {
+  background:#172238;
+  color:white;
+  border:1px solid #35435e;
+  padding:8px 12px;
+  border-radius:20px;
+  cursor:pointer;
+  transition:background .2s;
+}
+
+.quick button:hover {
+  background:#30305c;
+}
+
+/* ПОДВАЛ */
+
+footer {
+  border-top:1px solid #263249;
+  padding:30px 0;
+  color:#657087;
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+}
+
+/* МОБИЛЬНАЯ ВЕРСИЯ */
+
+@media(max-width:700px) {
+  header {
+    align-items:flex-start;
+    flex-direction:column;
+  }
+
+  .grid { grid-template-columns:1fr; }
+
+  .hero { padding:55px 0; }
+
+  .chatbar { flex-direction:column; }
+
+  section { padding:40px 0; }
+}
+
+/* ЕСЛИ ПОЛЬЗОВАТЕЛЬ ОТКЛЮЧИЛ АНИМАЦИИ */
+
+@media(prefers-reduced-motion:reduce) {
+  body::before { animation:none; }
+  *,*::before,*::after {
+    scroll-behavior:auto !important;
+    transition:none !important;
+  }
 }
 </style>
 </head>
+
 <body>
 
 <header class="wrap">
@@ -81,81 +358,145 @@ footer{border-top:1px solid #263249;padding:30px 0;color:#657087;display:flex;ju
 
 <main class="wrap">
 
+<!-- ГЛАВНАЯ -->
+
 <section class="hero" id="home">
 <div class="eyebrow">Пульс VPN</div>
 <h1>Твой интернет.<br><em>Твои правила.</em></h1>
-<p class="lead">Свобода в сети, удобство и знакомство с возможностями VPN. Узнай больше о проекте Пульс VPN!</p>
+<p class="lead">
+Свобода в сети, удобство и знакомство с возможностями VPN.
+Узнай больше о проекте Пульс VPN!
+</p>
+
 <div class="actions">
-<a class="btn" href="https://t.me/PULSeVPbot" target="_blank">Открыть Telegram-бота ↗</a>
+<a class="btn" href="https://t.me/PULSeVPbot" target="_blank" rel="noopener">
+Открыть Telegram-бота ↗
+</a>
 <a class="btn alt" href="#ai">Спросить Пульс AI</a>
 </div>
 </section>
 
+<!-- О ПРОЕКТЕ -->
+
 <section id="about">
 <h2>О Пульс VPN</h2>
-<p class="sub">Пульс VPN — проект, с которым можно познакомиться через официальный Telegram-бот. Актуальные условия и инструкции доступны в боте.</p>
+<p class="sub">
+Пульс VPN — проект, с которым можно познакомиться через официальный Telegram-бот.
+Актуальные условия и инструкции доступны в боте.
+</p>
+
 <div class="actions">
-<a class="btn" href="https://t.me/PULSeVPbot" target="_blank">Перейти в бот ↗</a>
+<a class="btn" href="https://t.me/PULSeVPbot" target="_blank" rel="noopener">
+Перейти в бот ↗
+</a>
 </div>
 </section>
+
+<!-- ФАКТЫ -->
 
 <section id="facts">
 <h2>Интересные факты о VPN</h2>
 <p class="sub">Немного полезной информации о технологии VPN.</p>
+
 <div class="grid">
+
 <article class="card">
-<div>🔐</div><h3>Шифрование</h3>
+<div>🔐</div>
+<h3>Шифрование</h3>
 <p>VPN может создавать зашифрованное соединение между устройством и VPN-сервером.</p>
 </article>
+
 <article class="card">
-<div>🌍</div><h3>IP-адрес</h3>
+<div>🌍</div>
+<h3>IP-адрес</h3>
 <p>При использовании VPN сайты обычно видят IP-адрес VPN-сервера.</p>
 </article>
+
 <article class="card">
-<div>🛡️</div><h3>Приватность</h3>
+<div>🛡️</div>
+<h3>Приватность</h3>
 <p>VPN помогает повысить приватность, но не делает пользователя полностью анонимным.</p>
 </article>
+
 </div>
 </section>
 
+<!-- СОТРУДНИЧЕСТВО -->
+
 <section id="partners">
+
 <div class="band">
 <div class="eyebrow">Партнёрам</div>
 <h2>Давайте сотрудничать!</h2>
-<p class="lead">Приглашаем владельцев Telegram-каналов и других площадок.</p>
+
+<p class="lead">
+Принимаем заявки на сотрудничество от авторов Telegram-каналов,
+TikTok и YouTube!
+</p>
+
 <h2 style="color:#43e0cf">40 ₽ за 1 000 просмотров</h2>
-<p class="sub">Заполни заявку, и мы откроем Telegram с готовым сообщением для специалиста.</p>
+
+<p class="sub">
+Ведёшь блог или канал? Заполняй заявку и присоединяйся к Пульс VPN!
+</p>
 </div>
 
 <form id="partnerForm">
-<label>Имя или название канала
+
+<label>
+Имя или название канала
 <input name="name" required placeholder="Как к тебе обращаться?">
 </label>
-<label>Ссылка на канал
-<input name="channel" type="url" required placeholder="https://t.me/channel">
+
+<label>
+Ссылка на канал или аккаунт (Telegram / TikTok / YouTube)
+<input name="channel" type="url" required placeholder="Ссылка на твою площадку">
 </label>
-<label>Количество просмотров
+
+<label>
+Количество просмотров
 <input name="views" type="number" min="0" required placeholder="Например, 5000">
 </label>
-<label>Твой Telegram
+
+<label>
+Твой Telegram
 <input name="contact" required placeholder="@username">
 </label>
-<label>Дополнительная информация
+
+<label>
+Дополнительная информация
 <textarea name="extra" placeholder="Расскажи о своей площадке"></textarea>
 </label>
+
 <button class="btn" type="submit">Отправить заявку ↗</button>
-<p class="hint">Telegram откроется с готовым текстом. Не забудь самостоятельно нажать «Отправить».</p>
+
+<p class="hint">
+Telegram откроется с готовым текстом.
+Не забудь самостоятельно нажать «Отправить».
+</p>
+
 </form>
 </section>
 
+<!-- ПУЛЬС AI -->
+
 <section id="ai">
+
 <div class="eyebrow">Твой помощник</div>
 <h2>Пульс <em>AI</em> 🤖</h2>
-<p class="sub">Задай вопрос о VPN. Если я не смогу помочь, направлю тебя к специалисту.</p>
+
+<p class="sub">
+Задай вопрос о VPN. Если я не смогу помочь, направлю тебя к специалисту.
+</p>
 
 <div class="chat">
+
 <div class="messages" id="messages">
-<div class="msg bot">Привет! 👋 Я Пульс AI — помощник Пульс VPN. Могу рассказать о VPN и помочь с частыми вопросами. Что тебя интересует?</div>
+<div class="msg bot">
+Привет! 👋 Я Пульс AI — помощник Пульс VPN.
+Могу рассказать о VPN и помочь с частыми вопросами.
+Что тебя интересует?
+</div>
 </div>
 
 <div class="quick">
@@ -169,26 +510,40 @@ footer{border-top:1px solid #263249;padding:30px 0;color:#657087;display:flex;ju
 <input id="question" required placeholder="Напиши свой вопрос...">
 <button class="btn" type="submit">Отправить</button>
 </form>
+
 </div>
 
-<p class="hint">Если вопрос сложный, обратись к специалисту:</p>
-<a class="btn alt" href="https://t.me/Mars17k2" target="_blank">@Mars17k2 ↗</a>
+<p class="hint">
+Если вопрос сложный, обратись к специалисту:
+</p>
+
+<a class="btn alt" href="https://t.me/Mars17k2" target="_blank" rel="noopener">
+@Mars17k2 ↗
+</a>
+
 </section>
 
 </main>
 
 <footer class="wrap">
 <span>© <span id="year"></span> ПУЛЬС VPN</span>
-<a href="https://t.me/PULSeVPbot" target="_blank">@PULSeVPbot</a>
+<a href="https://t.me/PULSeVPbot" target="_blank" rel="noopener">
+@PULSeVPbot
+</a>
 </footer>
 
 <script>
-document.getElementById("year").textContent=new Date().getFullYear();
+document.getElementById("year").textContent =
+new Date().getFullYear();
+
+/* ФОРМА СОТРУДНИЧЕСТВА */
 
 document.getElementById("partnerForm").addEventListener("submit",function(e){
  e.preventDefault();
+
  const d=new FormData(this);
- const message=
+
+ const message =
  "Заявка на сотрудничество — Пульс VPN\n"+
  "Имя: "+d.get("name")+"\n"+
  "Канал: "+d.get("channel")+"\n"+
@@ -196,8 +551,14 @@ document.getElementById("partnerForm").addEventListener("submit",function(e){
  "Telegram: "+d.get("contact")+"\n"+
  "Дополнительно: "+(d.get("extra")||"—")+"\n"+
  "Ставка: 40 ₽ за 1 000 просмотров";
- window.open("https://t.me/Venom2255?text="+encodeURIComponent(message),"_blank");
+
+ window.open(
+  "https://t.me/Venom2255?text="+encodeURIComponent(message),
+  "_blank"
+ );
 });
+
+/* ОТВЕТЫ ПУЛЬС AI */
 
 const messages=document.getElementById("messages");
 const question=document.getElementById("question");
@@ -211,6 +572,7 @@ function addMessage(text,type){
 }
 
 function getAnswer(q){
+
  const s=q.toLowerCase();
 
  if(/специалист|оператор|человек|поддержк/.test(s)){
@@ -243,6 +605,7 @@ function getAnswer(q){
 function sendQuestion(q){
  q=q.trim();
  if(!q)return;
+
  addMessage(q,"user");
  question.value="";
  addMessage(getAnswer(q),"bot");
@@ -254,7 +617,9 @@ document.getElementById("chatForm").addEventListener("submit",function(e){
 });
 
 document.querySelectorAll("[data-q]").forEach(button=>{
- button.addEventListener("click",()=>sendQuestion(button.dataset.q));
+ button.addEventListener("click",()=>{
+  sendQuestion(button.dataset.q);
+ });
 });
 </script>
 
